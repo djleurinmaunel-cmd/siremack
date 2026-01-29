@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>RDmod FF Panel</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+  margin:0;
+  background:black;
+  font-family:Arial,Helvetica,sans-serif;
+  color:#00ff66;
+}
+.screen{display:none;height:100vh;}
+.active{display:block}
+
+.card{
+  background:#050505;
+  border:1px solid #00ff66;
+  box-shadow:0 0 25px #00ff6644;
+  padding:20px;
+  border-radius:12px;
+  width:90%;
+  max-width:360px;
+  margin:auto;
+  margin-top:20vh;
+}
+input,button{
+  width:100%;
+  padding:12px;
+  margin-top:8px;
+  background:#111;
+  color:#00ff66;
+  border:none;
+  border-radius:8px;
+}
+button{
+  background:#00ff66;
+  color:black;
+  font-weight:bold;
+}
+.header{
+  display:flex;
+  justify-content:space-between;
+  padding:10px;
+  border-bottom:1px solid #00ff66;
+}
+.menu button{
+  background:#0a0a0a;
+  border:1px solid #00ff66;
+  margin:5px;
+}
+.chat{
+  height:40vh;
+  overflow:auto;
+  border:1px solid #00ff66;
+  margin:10px;
+  padding:8px;
+  font-size:13px;
+}
+.input-chat{
+  display:flex;
+  gap:5px;
+  padding:10px;
+}
+.footer{
+  text-align:center;
+  font-size:11px;
+  opacity:.6;
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN -->
+<div class="screen active" id="login">
+  <div class="card">
+    <h2>🔐 RDmod FF Login</h2>
+    <input id="email" placeholder="Correo">
+    <input id="pass" type="password" placeholder="Contraseña">
+    <button onclick="login()">Entrar</button>
+    <p id="error"></p>
+  </div>
+</div>
+
+<!-- PANEL CHAT -->
+<div class="screen" id="panel">
+
+  <div class="header">
+    <div id="time"></div>
+    <div>👤 Usuarios activos: 1</div>
+  </div>
+
+  <div class="menu">
+    <b>Selecciona una opción:</b><br>
+    <button onclick="action('BetPlay (Simulación)')">BetPlay</button>
+    <button onclick="action('Banco de Bogotá (Demo)')">Banco de Bogotá</button>
+    <button onclick="action('Bancolombia (Demo)')">Bancolombia</button>
+    <button onclick="action('Cámara Zoom (Educativo)')">Cámara Zoom</button>
+    <button onclick="action('Escaneo ficticio')">Cámara xXx</button>
+  </div>
+
+  <div class="chat" id="chat">
+    🟢 Conectado al chat.
+  </div>
+
+  <div class="input-chat">
+    <input id="msg" placeholder="Mensaje...">
+    <button onclick="send()">Enviar</button>
+  </div>
+
+  <button onclick="clearChat()" style="margin:10px;background:#330000;color:#ff4444;">
+    Vaciar chat
+  </button>
+
+  <div class="footer">Bytemáster • Ethical Demo</div>
+</div>
+
+<script>
+const USER="bytemaster#gmil.d.con";
+const PASS="RDmodFF";
+
+function login(){
+  if(email.value===USER && pass.value===PASS){
+    document.getElementById("login").classList.remove("active");
+    document.getElementById("panel").classList.add("active");
+  }else{
+    error.innerText="❌ Acceso denegado";
+  }
+}
+
+function send(){
+  if(msg.value==="")return;
+  chat.innerHTML+=`<div><b>Tú:</b> ${msg.value}</div>`;
+  msg.value="";
+  chat.scrollTop=chat.scrollHeight;
+}
+
+function action(t){
+  chat.innerHTML+=`<div>🧠 ${t}</div>`;
+  chat.scrollTop=chat.scrollHeight;
+}
+
+function clearChat(){
+  chat.innerHTML="";
+}
+
+function clock(){
+  time.innerText=new Date().toLocaleTimeString();
+}
+setInterval(clock,1000);
+clock();
+</script>
+
+</body>
+</html>
